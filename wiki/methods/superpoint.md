@@ -7,6 +7,7 @@ concepts:
 related:
   - "[[methods/superglue]]"
   - "[[methods/lightglue]]"
+  - "[[methods/aliked]]"
   - "[[methods/loftr]]"
 sources:
   - "[[sources/2018-superpoint]]"
@@ -29,7 +30,7 @@ updated: 2026-06-03
 | middle-end（高速版） | [[methods/lightglue]] (2023) | SuperGlue を作り直し適応計算で高速化 |
 | 検出器フリー matcher | [[methods/loftr]] (2021) | 検出を廃し画像対の準密対応 |
 
-SuperPoint は SuperGlue・LightGlue の標準 front-end で、「SP+SuperGlue」「SP+LightGlue」として一体評価される定番の組み合わせ。
+SuperPoint は SuperGlue・LightGlue の標準 front-end で、「SP+SuperGlue」「SP+LightGlue」として一体評価される定番の組み合わせ。後発の front-end には R2D2・DISK・[[methods/aliked]]（疎な変形記述子で軽量・幾何不変）などがあり、いずれも SuperPoint を差し替える候補。
 
 ## 仕組み
 

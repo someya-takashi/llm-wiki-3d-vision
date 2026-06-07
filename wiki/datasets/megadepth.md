@@ -11,6 +11,9 @@ sources:
   - "[[sources/2020-superglue]]"
   - "[[sources/2021-loftr]]"
   - "[[sources/2023-lightglue]]"
+  - "[[sources/2023-aliked]]"
+  - "[[sources/2024-efficient-loftr]]"
+  - "[[sources/2025-vggt]]"
 year: 2018
 updated: 2026-06-03
 ---
@@ -31,9 +34,13 @@ MegaDepth は屋外マッチング手法の**学習データ**として定着し
 - **[[methods/loftr]]（2021）**: 同じく**屋外モデルの学習データ**（学習時 長辺 840、検証時 1200 にリサイズ）。屋外相対姿勢推定の評価では DISK に倣い "Sacre Coeur"・"St. Peter's Square" から 1500 対をサンプリングし、検出器フリーの DRC-Net を AUC@10° で +61%、検出器ベースの SuperGlue を +13% 上回った（[[sources/2021-loftr]] 表3）。HPatches でのホモグラフィ推定用 LoFTR もこの MegaDepth 学習モデルを使う。
 - **[[methods/lightglue]]（2023）**: 合成ホモグラフィで事前学習した後、MegaDepth で**微調整**。評価は **MegaDepth-1500**（St. Peters Square・Reichstag）での相対姿勢推定が中心で、後継として SuperGlue を 30% 高速で同等以上に上回る（[[sources/2023-lightglue]] 表2）。SuperGlue と学習が重ならない自前の **MegaDepth-1800** split（Sagrada Familia 等）でも優位を再確認。
 
+- **[[methods/aliked]]（2023）**: front-end の**学習データ**として MegaDepth（DISK の対分割）＋ホモグラフィデータを併用。透視（遠近）画像対の教師信号として深度・姿勢を使う。
+- **[[methods/efficient-loftr]]（2024）**: LoFTR と同じく MegaDepth で**訓練**し、その単一モデルで全タスク評価。MegaDepth-1500 の相対姿勢推定で最良準密 AspanFormer を約 2 倍速で上回る（[[sources/2024-efficient-loftr]] 表1）。
+- **[[methods/vggt]]（2025）**: 17 種の大規模 3D データの 1 つとして MegaDepth を**訓練に使用**（feed-forward 3D 復元基盤モデルの訓練源）。
+
 ## 関連ページ
 
 - 評価タスク: [[image-matching]]
 - 関連概念: [[structure-from-motion]] ・ [[multi-view-stereo]]
 - 対になる屋内データ: [[datasets/scannet]]
-- 使用した手法: [[methods/superglue]] ・ [[methods/lightglue]] ・ [[methods/loftr]]
+- 使用した手法: [[methods/superglue]] ・ [[methods/lightglue]] ・ [[methods/aliked]] ・ [[methods/loftr]] ・ [[methods/efficient-loftr]] ・ [[methods/vggt]]

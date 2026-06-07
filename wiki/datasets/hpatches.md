@@ -11,6 +11,8 @@ sources:
   - "[[sources/2018-superpoint]]"
   - "[[sources/2021-loftr]]"
   - "[[sources/2023-lightglue]]"
+  - "[[sources/2023-aliked]]"
+  - "[[sources/2024-efficient-loftr]]"
 year: 2017
 updated: 2026-06-03
 ---
@@ -31,9 +33,11 @@ updated: 2026-06-03
 - **[[methods/loftr]]（2021）**: ホモグラフィ推定の評価に使用。MegaDepth 学習の LoFTR がコーナー誤差 AUC で SuperGlue や検出器フリーの先行手法を大きく上回った（[[sources/2021-loftr]] 表1）。
 - **[[methods/superglue]]（2020）**: 本論文は合成ホモグラフィ（Oxford-Paris 由来）で主に評価し、HPatches は付録で汎化確認に使用。
 - **[[methods/lightglue]]（2023）**: ホモグラフィ推定の評価に使用。疎マッチャー中で最高精度（P）を出し、軽い DLT ソルバでも高精度、粗い 5px 閾値では疎なのに LoFTR を上回った（[[sources/2023-lightglue]] 表1）。なお RANSAC/MAGSAC 閾値を手法ごとに調整する公平な評価作法を採用。
+- **[[methods/aliked]]（2023）**: front-end の主要評価ベンチ。最重要指標 MHA@3（ホモグラフィ精度）で超軽量な ALIKED-T(16) が 78.70% と最高（DISK は MMA 最高だが MHA は劣る）＝「マッチ数より推定変換の正しさ」を示す例（[[sources/2023-aliked]] 表IV）。回転・スケール不変性の評価も HPatches を加工して実施。
+- **[[methods/efficient-loftr]]（2024）**: ホモグラフィ推定の評価に使用（上位1000マッチ制限）。AUC@3px 66.5 と LoFTR（65.9）超えで、準密として疎手法を大きく上回る（[[sources/2024-efficient-loftr]] 表2）。
 
 ## 関連ページ
 
 - 評価タスク: [[image-matching]]
-- 使用した手法: [[methods/superpoint]] ・ [[methods/superglue]] ・ [[methods/lightglue]] ・ [[methods/loftr]]
+- 使用した手法: [[methods/superpoint]] ・ [[methods/aliked]] ・ [[methods/superglue]] ・ [[methods/lightglue]] ・ [[methods/loftr]] ・ [[methods/efficient-loftr]]
 - 本格的姿勢推定で補完するデータ: [[datasets/scannet]] ・ [[datasets/megadepth]]

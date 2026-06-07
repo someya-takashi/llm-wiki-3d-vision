@@ -7,7 +7,9 @@ concepts:
 related:
   - "[[methods/superglue]]"
   - "[[methods/superpoint]]"
+  - "[[methods/aliked]]"
   - "[[methods/loftr]]"
+  - "[[methods/efficient-loftr]]"
 sources:
   - "[[sources/2023-lightglue]]"
 year: 2023

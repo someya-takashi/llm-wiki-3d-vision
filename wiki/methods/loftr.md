@@ -6,6 +6,7 @@ concepts:
   - "[[image-matching]]"
 related:
   - "[[methods/superglue]]"
+  - "[[methods/efficient-loftr]]"
 sources:
   - "[[sources/2021-loftr]]"
 year: 2021
@@ -45,11 +46,12 @@ LoFTR は [[methods/superglue]] の「自己注意・相互注意でメッセー
 
 **強み**: 低テクスチャ・反復パターン・大視点変化に強い／検出器の再現性問題を回避／屋内外の姿勢推定・視覚的位置推定で当時 SOTA（[[sources/2021-loftr]] 参照）。
 
-**弱み**: 出力は 1/8 格子に縛られた**準密（semi-dense）**マッチ／高解像度では依然計算重め／学習に正解姿勢・深度が必要。これらは後続の密マッチング・効率化研究が取り組む課題。
+**弱み**: 出力は 1/8 格子に縛られた**準密（semi-dense）**マッチ／高解像度では依然計算重め／学習に正解姿勢・深度が必要。これらは後続の密マッチング・効率化研究が取り組む課題。とりわけ**計算の重さ**は、同じ研究室の後継 [[methods/efficient-loftr]]（2024）が集約注意と 2 段階相関で約 2.5 倍高速化し、準密なのに疎の [[methods/lightglue]] を速度で上回ることで解消した。
 
 ## 関連ページ
 
 - 上位概念: [[image-matching]]
 - 比較・着想元: [[methods/superglue]]
+- 高速・高精度な後継: [[methods/efficient-loftr]]
 - 原典: [[sources/2021-loftr]] ・ [[translations/2021-loftr]]
 - 学習・評価データ: [[datasets/scannet]] ・ [[datasets/megadepth]]

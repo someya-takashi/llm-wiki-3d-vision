@@ -7,6 +7,7 @@ concepts:
 related:
   - "[[structure-from-motion]]"
   - "[[methods/superglue]]"
+  - "[[methods/dpvo]]"
 sources:
   - "[[sources/2021-droid-slam]]"
 year: 2021
@@ -37,9 +38,12 @@ updated: 2026-06-03
 
 **弱み**: バックエンドが全フレーム特徴を保持しメモリ・計算が重い（長系列で 24GB GPU）／高速運動（TartanAir）ではリアルタイム不可／密 3D 形状の質は範囲外（[[multi-view-stereo]] の領分）／IMU 非対応の純視覚／訓練は合成（正解姿勢）依存。
 
+この「密フローゆえの重さ・運動依存の減速」を、同じ Princeton VL が**疎パッチ表現**で解いたのが後継 [[methods/dpvo]]（2022, [[visual-odometry]]）で、DROID-VO（DROID-SLAM の VO モード）を精度・メモリ（約 1/3）・速度（平均 3 倍, ほぼ一定）で上回った。
+
 ## 関連ページ
 
-- 中心概念: [[simultaneous-localization-and-mapping]]
+- 中心概念: [[simultaneous-localization-and-mapping]] ・ [[visual-odometry]]
+- 疎パッチ後継: [[methods/dpvo]]（密フローを疎パッチに置換し軽量・高速化）
 - 上位・関連概念: [[structure-from-motion]] ・ [[bundle-adjustment]]
 - ベースライン併用手法: [[methods/superglue]] ・ [[methods/superpoint]]（COLMAP [[methods/colmap]] と共に上位コンペ手法を構成）
 - 原典: [[sources/2021-droid-slam]] ・ [[translations/2021-droid-slam]]

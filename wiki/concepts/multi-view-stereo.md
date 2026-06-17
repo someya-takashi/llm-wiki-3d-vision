@@ -5,6 +5,7 @@ tags: [multi-view-stereo, 3d-reconstruction, depth, dense-reconstruction, point-
 related:
   - "[[structure-from-motion]]"
   - "[[image-matching]]"
+  - "[[camera-calibration]]"
 methods:
   - "[[methods/vggt]]"
   - "[[methods/colmap]]"
@@ -15,7 +16,7 @@ updated: 2026-06-03
 
 # Multi-View Stereo（MVS）
 
-**Multi-View Stereo（MVS, 多視点ステレオ）** は、**複数の重なり合う画像からシーンの幾何を「密に（dense）」復元する**問題。典型的には**カメラパラメータが既知**（多くは [[structure-from-motion]] で先に推定）であることを前提とし、各画素の深度や 3D 点を求めて密な点群・メッシュを作る。SfM が出す**疎な**点群を、MVS が**密な**形状へと肉付けする——両者は 3D 復元パイプラインの前後段をなす。
+**Multi-View Stereo（MVS, 多視点ステレオ）** は、**複数の重なり合う画像からシーンの幾何を「密に（dense）」復元する**問題。典型的には**カメラパラメータが既知**（内部パラメータは事前の [[camera-calibration]]、姿勢は [[structure-from-motion]] / [[pose-estimation]] で推定）であることを前提とし、各画素の深度や 3D 点を求めて密な点群・メッシュを作る。SfM が出す**疎な**点群を、MVS が**密な**形状へと肉付けする——両者は 3D 復元パイプラインの前後段をなす。
 
 ## SfM との関係（パイプライン上の位置）
 

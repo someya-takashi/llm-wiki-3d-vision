@@ -7,8 +7,10 @@ related:
   - "[[simultaneous-localization-and-mapping]]"
   - "[[multi-view-stereo]]"
   - "[[image-matching]]"
+  - "[[camera-calibration]]"
 methods:
   - "[[methods/droid-slam]]"
+  - "[[methods/dpvo]]"
 sources:
   - "[[sources/2023-understanding-sfm]]"
   - "[[sources/2021-droid-slam]]"
@@ -47,7 +49,8 @@ $$ \min_{\{\text{カメラ}_i\},\,\{X_j\}} \sum_{i,j} \rho\!\left( \big\| \pi_i(
 
 - **[[structure-from-motion]] の最終段**: SfM 標準パイプライン「特徴抽出 → 特徴マッチング → 3D 復元（エピポーラ幾何・基礎行列・三角測量）→ **バンドル調整** → メッシュ化」の 4 段目。事実上の標準実装 COLMAP（[[methods/colmap]]、未作成）もコアに BA を持ち、[[datasets/megadepth]] の正解姿勢・深度はこの COLMAP-SfM ＝ BA を回して生成されている。
 - **[[simultaneous-localization-and-mapping]] の共通核**: 間接法 SLAM（ORB-SLAM3 等）は特徴点の再投影誤差を、直接法（DSO 等）は測光誤差を最適化するが、いずれも「姿勢と構造を一括最適化する」骨格は BA である。
-- **[[methods/droid-slam]]（2021）が BA を微分可能にした転換点**: 古典 BA は「頑健だが手続き的（学習しない）」だった。DROID-SLAM は**微分可能な Dense Bundle Adjustment（DBA）層**を再帰的更新に組み込み、各点の深度 1 変数だけを持たせてヘッセ行列のブロック対角性を保ちつつ、Gauss-Newton 更新を**ニューラルネットの一部として誤差逆伝播できる形**にした。これにより古典の幾何最適化と深層学習を一体で学習でき、深層 SLAM の精度・頑健性を一段引き上げた。
+- **[[methods/droid-slam]]（2021）が BA を微分可能にした転換点**: 古典 BA は「頑健だが手続き的（学習しない）」だった。DROID-SLAM は**微分可能な Dense Bundle Adjustment（DBA）層**を再帰的更新に組み込み、各点の深度 1 変数だけを持たせてヘッセ行列のブロック対角性を保ちつつ、Gauss-Newton 更新を**ニューラルネットの一部として誤差逆伝播できる形**にした。これにより古典の幾何最適化と深層学習を一体で学習でき、深層 SLAM の精度・頑健性を一段引き上げた。続く [[methods/dpvo]]（2022, [[visual-odometry]]）は、この微分可能 BA 層を**疎パッチ版**にし（密フローを捨て少数パッチの再投影誤差だけを Gauss-Newton で解く）、同じ精度を 1/3 のメモリ・平均 3 倍速で達成した——「微分可能 BA を回す骨格は保ちつつ、何を観測量にするかを密→疎へ替える」流れ。
+- **[[camera-calibration]] と同根の最適化**: カメラ校正もまた、校正ターゲット上の既知 3D 点の投影について**再投影誤差の二乗和を最小化**して内部パラメータと各画像の姿勢を求める。BA は対象が「シーン全体の姿勢・3D 点群」に広がった大規模版、校正は「数枚の平面ターゲット」に限った小規模版、と整理でき、両者の最適化原理は共通である。
 - **BA を「回避する」近年の流れ**: 反復最適化はコストが高く局所解にも弱い。[[methods/vggt]]（2025）に代表される **feed-forward 3D 復元**は、カメラ・深度・点マップを**学習済み Transformer の 1 回の順伝播で直接出力**し、原理的に BA を不要にする方向を示した（必要なら後処理として BA を併用）。とはいえ高精度が要る場面では依然 BA が最後の砦であり、「学習で初期値を出し、BA で締める」ハイブリッドが現実解になりつつある。
 
 ## なぜ重要か

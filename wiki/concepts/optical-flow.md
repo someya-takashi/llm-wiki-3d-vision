@@ -38,12 +38,12 @@ updated: 2026-06-03
 ## 3D Vision での使われ方
 
 - **[[video-stabilization]]**: フレーム運動の解析にフローを使い、打ち消すワープ場を学ぶ（[[sources/2020-learning-video-stabilization]]）。
-- **[[simultaneous-localization-and-mapping]] / 3D 復元**: [[methods/droid-slam]] はフローの相関・反復更新を SLAM の中核に据える。[[methods/vggt]] の点トラックも「順不同画像版のフロー/対応」と見なせる。
+- **[[simultaneous-localization-and-mapping]] / [[visual-odometry]] / 3D 復元**: [[methods/droid-slam]] はフローの相関・反復更新を SLAM の中核に据える（**密フロー**）。後継の [[methods/dpvo]] は同じ相関＋反復更新を**疎なパッチのフロー**に絞り、密フローより効率・頑健性で勝ることを示した。[[methods/vggt]] の点トラックも「順不同画像版のフロー/対応」と見なせる。
 - **動画認識・点トラッキング**: 動きの手がかりとして、行動認識やトラッキング（CoTracker 等）で広く使われる。
 
 ## 関連ページ
 
 - 近縁概念: [[image-matching]]（疎な対応）・[[video-stabilization]]（主要応用）
-- 関連手法: [[methods/droid-slam]]（RAFT フロー由来）・[[methods/loftr]]（密マッチング）・[[methods/vggt]]（点トラック）
+- 関連手法: [[methods/droid-slam]]（RAFT フロー由来・密フロー）・[[methods/dpvo]]（疎パッチフローの VO）・[[methods/loftr]]（密マッチング）・[[methods/vggt]]（点トラック）
 - 原典: [[sources/2020-learning-video-stabilization]]
 - 全体像: [[overview]]

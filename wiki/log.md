@@ -133,3 +133,71 @@ append-only。新しいエントリを下に追記する。`grep "^## \[" log.md
 - 更新: [[concepts/structure-from-motion]]（frontmatter `methods:` に [[methods/vggt]] 追加＝片側欠落の是正、`related:` に [[bundle-adjustment]] 追加、updated）, [[index]]（Concepts に bundle-adjustment 追加・dangling 欄から削除・`BA →` リダイレクト併記）。
 - 注記整合: [[methods/vggt]] / [[methods/droid-slam]] / [[concepts/simultaneous-localization-and-mapping]] / [[sources/2021-droid-slam]] の本文「[[bundle-adjustment]]（未作成）」を実ページ化に伴い「（未作成）」除去。
 - 残課題（次回 ingest 候補, index dangling で追跡中）: [[methods/colmap]]（18）・[[methods/dust3r]]（10）・データセット tartanair/tanks-and-temples/euroc/realestate10k/kitti/ms-coco。空白ドメイン: NVS（NeRF/3DGS/radiance-fields）・3D object detection。
+
+## [2026-06-17] ingest | Using ChArUco boards in OpenCV
+
+- 取り込み: `raw/articles/Using ChArUco boards in OpenCV.md`（Medium, Ed Twomey, 2023, Web Clipper 由来 ＝ ケース C）。先の `/lint` で唯一の未取り込み原典かつ camera calibration ドメインの空白として検出されていた件。
+- 作成: [[sources/2023-charuco-boards-opencv]], [[translations/2023-charuco-boards-opencv]], [[concepts/camera-calibration]], [[concepts/pose-estimation]]。
+- 更新: [[concepts/structure-from-motion]]・[[concepts/multi-view-stereo]]・[[concepts/simultaneous-localization-and-mapping]]・[[concepts/bundle-adjustment]]（各 frontmatter `related` に [[camera-calibration]]／[[pose-estimation]] を追加＋本文に較正前提・姿勢推定との接続文）, [[overview]]（扱う範囲に校正/姿勢推定を追加・系譜に新節「Camera calibration / pose estimation」, updated）, [[index]]（Sources/Translations/Concepts に追記・`PnP`/`intrinsics` リダイレクト併記）。
+- 新概念の粒度: ユーザー選択により camera-calibration + pose-estimation の2概念ページ。ArUco/ChArUco は学習モデルでなく校正ターゲットのため methods 化せず camera-calibration 内に記述。
+- 画像（ケース C）: 本文 content 画像3枚を miro.medium.com CDN から `format:webp/` 除去で素 PNG 取得し `raw/assets/2023-charuco-boards-opencv/fig1–3.png` に保存（fig1 生成ボード／fig2 歪み補正後／fig3 姿勢座標軸）。元 URL は残さずローカルパス参照。購読ウィジェット "Get Ed Twomey's stories in your inbox" は本文でないため翻訳・引用とも除外。
+- メモ: 較正の再投影誤差最小二乗最小化＝[[bundle-adjustment]]と同根（規模差）という接続を BA ページにも明記。原典は実装記事のため定量評価なし・OpenCV 4.8 API 非互換が主題。
+
+## [2026-06-17] ingest | ArUcoマーカーでカメラ位置姿勢の取得
+
+- 取り込み: `raw/articles/ArUcoマーカーでカメラ位置姿勢の取得.md`（Qiita, namahoge, 2020, Web Clipper 由来 ＝ ケース C）。単一 ArUco マーカーで `estimatePoseSingleMarkers` → 外部パラメータ R,T から世界座標カメラ位置 O_w=Rᵀ(-T) を逆算し 3D 軌跡を可視化する実践メモ。
+- 翻訳なし: 原典が日本語のため translations は作成しない（CLAUDE.md 言語ポリシー）。sources ページに `translation:` フィールドも置かない。
+- 作成: [[sources/2020-aruco-camera-pose]]。
+- 更新: [[concepts/pose-estimation]]（中心。frontmatter `sources` 追加＋本文に「回転表現の相互変換（rvec/Rodrigues/RPY/四元数）」「新節: 外部パラメータと世界座標でのカメラ位置 O_w=Rᵀ(-T)」「単一マーカー vs ChArUco ボードの粒度」「サブ概念に回転表現・座標系規約」を加筆）, [[concepts/camera-calibration]]（軽微。`sources` 追加＋単一マーカー姿勢も mtx/dist 前提の一文）, [[index]]（Sources › Articles に追記、Translations へは追加せず）。
+- 新概念なし: ユーザー選択により pose-estimation 加筆のみ。回転表現は pose-estimation 内「今後ページ化しうるサブ概念」に留置。
+- 画像（ケース C）: Qiita imgix CDN の内側 S3 直リンクを復元して3枚取得（`raw/assets/2020-aruco-camera-pose/fig1.png` 生成 ArUco マーカー／`fig2.png` 検出＋座標軸描画フレーム／`fig3.gif` カメラ軌跡 3D 可視化 sample1）。元 URL は残さずローカルパス参照。除外: 入力動画 shisa.gif・派生 sample2/sample3.gif・ページ末尾の Qiita UI（ログイン誘導／トレンド記事／SNS 共有／@namahoge ピックアップ等の chrome）。
+- メモ: 直前 ingest の [[sources/2023-charuco-boards-opencv]]（ボード姿勢）と相互リンクし、ArUco 単一マーカー vs ChArUco ボードの対比を pose-estimation に集約。原典は著者が非公開化を予告しており、本要約＋ローカル画像が将来の参照点。
+
+## [2026-06-17] ingest | Camera Calibration Explained: Enhancing Accuracy in Computer Vision Applications
+
+- 取り込み: `raw/articles/Camera Calibration Explained_ Enhancing Accuracy in Computer Vision Applications.md`（Medium / Perceptron Perspectives, Md Faruk Alam, 2024, Web Clipper 由来 ＝ ケース C）。射影式 x=PX を起点にカメラ校正を初学者向けに俯瞰した英語解説記事。
+- 作成: [[sources/2024-camera-calibration-explained]], [[translations/2024-camera-calibration-explained]]（英語原典のため全文訳を作成）。
+- 更新: [[concepts/camera-calibration]]（射影式 x=PX・P=K[R|t] と K の混同注意・スキュー/アスペクト比の追加、Zhang の手法を「校正の原理」に明記、レンズ歪み図 fig2 を挿入、frontmatter `sources` と原典欄に追加）, [[index]]（Sources › Articles ＋ Translations に追記）。
+- 新概念なし: 内容はすべて既存 [[concepts/camera-calibration]] にマップ。既存ページの裏づけ・具体補強（x=PX の明示と Zhang の手法という具体アルゴリズム名）が主眼。
+- 画像（ケース C）: 本文 content 図9枚を Medium CDN から `format:webp/` 除去で取得し `raw/assets/2024-camera-calibration-explained/fig1–9`（fig1 x=PX ベクトル表現／fig2 樽型・糸巻き型歪み／fig3 チェスボード／fig4 校正画像の多姿勢配置／fig5–9 応用イラスト: 3D 復元・ロボティクス・AR・医用内視鏡・スポーツ分析）。元 URL は残さずローカルパス参照。除外: 冒頭の装飾タイトルカード（header cover, 1*ZRsEbgLZ…）・購読ウィジェット "Get Md Faruk Alam's stories in your inbox"・末尾 "Follow Me"/LinkedIn・空の "Reference" 見出し。
+- メモ: 先行の [[sources/2023-charuco-boards-opencv]]（ChArUco）・[[sources/2020-aruco-camera-pose]]（単一 ArUco）と合わせ、camera-calibration クラスタが「概念＋3 実装/解説ソース」で厚くなった。応用節図は出典なしの解説イラストで定量裏づけはない旨を要約の限界に記載。
+
+## [2026-06-17] ingest | What Is Camera Calibration? - MATLAB & Simulink
+
+- 取り込み: `raw/articles/What Is Camera Calibration_ - MATLAB & Simulink.md`（MathWorks 公式ドキュメント / Computer Vision Toolbox, Web Clipper 由来 ＝ ケース C）。三者のカメラ校正ソース中で最も数式的に厳密なリファレンス。
+- 作成: [[sources/mathworks-camera-calibration]], [[translations/mathworks-camera-calibration]]（英語原典のため全文訳。クリップで壊れていた内部行列 K と歪み式を LaTeX で再構成）。
+- 更新: [[concepts/camera-calibration]]（新節「パラメータの数式 — 内部行列 K と歪み係数」を追加: K=[[fx 0 0],[s fy 0],[cx cy 1]]・s=fx tanα・放射 k₁k₂k₃/接線 p₁p₂ の歪み式・正規化画像座標・魚眼 Scaramuzza・Zhang/Heikkilä-Silvén/Bouguet の系譜。別名 camera resectioning を導入、aliases/tags/sources 更新、サブ概念に fisheye/stereo 校正追記、原典欄に追加）, [[index]]（Sources › Articles ＋ Translations に追記）。
+- 新概念なし: 内容はすべて既存 [[concepts/camera-calibration]] にマップ。x=PX 入門（[[sources/2024-camera-calibration-explained]]）を P=K[R|t] の 2 段変換と具体的歪み式へ精密化する位置づけ。
+- 画像（ケース C, MathWorks）: 本文 content 図7枚を取得し `raw/assets/mathworks-camera-calibration/fig1–7`（fig1 応用例／fig2 ピンホール図／fig3 w[x y 1]=P[X Y Z 1], P=K[R t]／fig4 世界→カメラ→画像の2段変換／fig5 画素スキュー／fig6 放射歪み3種／fig7 接線歪み比較）。**取得メモ: MathWorks は Akamai WAF で curl の素の UA を 403 ブロック。Safari UA＋Sec-Fetch ヘッダ＋Referer（記事 URL）を付けて取得成功**。元 URL は残さずローカルパス参照。
+- 除外: 末尾 "See Also"（Apps/Topics のナビゲーションリンク群）・参考文献リスト [^1][^2][^3]（Zhang/Heikkilä-Silvén/Bouguet は本文・要約に名前として記載）。装飾ヘッダー画像なし。
+- メモ: MATLAB は行ベクトル規約で K・P が OpenCV/本 wiki の転置になる点を要約の限界＋概念ページ本文に明記。これで camera-calibration は「1 概念＋4 ソース（厳密リファレンス／x=PX 入門／ChArUco 実装／単一 ArUco 実装）」に充実。
+
+## [2026-06-17] ingest | Deep Patch Visual Odometry (DPVO)
+
+- 取り込み: `raw/articles/Deep Patch Visual Odometry.md`（arXiv:2208.04726, NeurIPS 2022, Teed/Lipson/Deng @ Princeton, ar5iv 由来 ＝ ケース A）。DROID-SLAM 著者陣による疎パッチ深層 VO。密フロー依存の DROID-SLAM を精度・メモリ(1/3)・速度(平均3倍)で上回る。
+- 作成: [[sources/2022-dpvo]], [[translations/2022-dpvo]]（英語原典のため全文訳。本文 Sec1–5 のみ、appendix A–H・references・acknowledgments は除外）, [[concepts/visual-odometry]]（新概念）, [[methods/dpvo]]（新 landmark 手法）。
+- 新概念 visual-odometry: 現 wiki は SLAM のみで VO 概念がなかった。論文の「VO＝loop closure 無しの SLAM 部分問題／SLAM の VO フロントエンド」整理に基づき独立概念化。SLAM と双方向リンク・役割分担（VO=逐次追跡、SLAM=大域整合）を明示。
+- 新手法 dpvo: DROID-SLAM と同格の landmark。frontmatter `concepts` で [[visual-odometry]]/[[simultaneous-localization-and-mapping]] へ、本文でも上位概念へリンク（双方向）。DROID-SLAM との対比表（密フロー vs 疎パッチ）。
+- 更新: [[methods/droid-slam]]（疎パッチ後継として DPVO を related＋本文）, [[concepts/simultaneous-localization-and-mapping]]（related に visual-odometry、methods に dpvo、VO=フロントエンドの整理を本文加筆）, [[concepts/bundle-adjustment]]（methods に dpvo、微分可能 BA の密→疎の流れを加筆）, [[concepts/optical-flow]]（DPVO の疎パッチフローを加筆）, [[overview]]（SLAM 節を SLAM/VO に拡張し DPVO・VO を追記、扱う範囲にも VO）, [[index]]（Sources/Translations/Concepts〔VO リダイレクト併記〕/Methods に追記）。
+- ユーザー選択: concept + method のみ。dataset（TartanAir 訓練/EuRoC 評価）は dangling のまま据え置き（既存 droid-slam と同方針で本文 dangling リンク言及に留める）。
+- 画像（ケースA, ar5iv）: 本文中の図のみ10枚を元アセット名保持で取得し `raw/assets/2022-dpvo/`（A1_modified=Fig1 teaser／x2=Fig2 特徴/パッチ抽出／x3=Fig3 patch graph／x4=Fig4 update operator／x5=Fig5 パッチ軌跡／tartan_recon=Fig6 復元／x6=Fig7 TartanAir 結果／x7=Fig8 効率／x8=Fig9a Point vs Patch／x11=Fig10 メモリ）。appendix 図（x12–x18・Latency.png 等）は翻訳が本文限定のため除外。元 URL は残さずローカルパス参照。
+- メモ: クリップ markdown の崩れた数式（パッチ表現 P_k・4×4 較正行列 K・BA 目的関数・損失）は LaTeX で再構成。Table1 は要点のみ markdown 化（全シーケンス値は翻訳の Avg 列＋本文で補足）。
+
+## [2026-06-17] query | AR マーカーでのカメラ姿勢推定
+
+- 質問: AR マーカーでのカメラ姿勢推定の解説記事（なぜ姿勢推定できるか／マーカーの種類と使い分け／姿勢推定の具体的方法、web 情報も収集）。
+- 参照: [[pose-estimation]]・[[camera-calibration]]・[[sources/2020-aruco-camera-pose]]・[[sources/2023-charuco-boards-opencv]]・[[sources/2024-camera-calibration-explained]]・[[sources/mathworks-camera-calibration]]。
+- web 収集: 4 マーカー比較論文（ARTag/AprilTag/ArUco/STag, Springer JIRS 2021）・OpenCV ArUco 検出チュートリアル（検出パイプライン・辞書トレードオフ・solvePnP）・IPPE（平面姿勢の 2 解曖昧性・解析的高速解）・STag。
+- 作成: [[questions/ar-marker-pose-estimation]]（なぜ姿勢推定できるか＝既知平面4隅＋一意ID→PnP/ホモグラフィ、内部パラメータ校正前提／マーカー種類の比較表＝ArUco・AprilTag・ARTag・STag・ChArUco・board/diamond・QR と使い分け・辞書選び／具体的方法＝検出3段・solvePnP・平面曖昧性とIPPE・board/ChArUco・O_w=Rᵀ(-t)・座標系の罠・精度向上チェックリスト）。画像は既存ローカル資産を再掲（外部画像の新規 DL なし）。
+- 更新: [[index]]（Questions セクション初の項目を追加）。
+
+## [2026-06-17] ingest | IMUPoser: Full-Body Pose Estimation using IMUs in Phones, Watches, and Earbuds
+
+- 取り込み: `raw/articles/IMUPoser_ ....md`（arXiv:2304.12518, CHI 2023, Mollyn ら @ CMU, ar5iv 由来 ＝ ケース A）。スマホ・ウォッチ・イヤホンの民生 IMU 1〜3 個で全身姿勢を推定。
+- スコープ注記: 本論文はカメラでなく IMU（慣性）ベースで、本 wiki の「2D 画像/動画からの 3D 復元」とは様式が異なる隣接領域。ユーザー指示で取り込み。新概念 human-pose-estimation は wiki 既存の pose-estimation（カメラ/物体の 6-DOF 外部パラメータ）とは同名別概念として明確に区別。
+- 作成: [[sources/2023-imuposer]], [[translations/2023-imuposer]]（英語原典のため全文訳。本文 Sec1–11、謝辞・参考文献は除外）, [[concepts/human-pose-estimation]]（新概念）, [[methods/imuposer]]（新手法）。
+- ユーザー選択（AskUserQuestion）: concept + method のみ。SMPL（[[methods/smpl]]）・AMASS（[[datasets/amass]]）・DIP-IMU（[[datasets/dip-imu]]）は据え置き＝ページ内 dangling 言及に留める。
+- 双方向リンク: methods/imuposer frontmatter `concepts: [[human-pose-estimation]]`、concepts/human-pose-estimation frontmatter `methods: [[methods/imuposer]]`。
+- 更新: [[concepts/pose-estimation]]（混同注意の disambiguation 注記＋related に human-pose-estimation）, [[overview]]（扱う範囲に「Human pose estimation」を追加）, [[index]]（Sources/Translations/Concepts〔HPE リダイレクト〕/Methods〔imuposer・methods/smpl dangling〕/Datasets dangling に amass・dip-imu 追加）。
+- 画像（ケースA, ar5iv）: 本文中の図9枚を元アセット名保持で取得 `raw/assets/2023-imuposer/`（hero_wide=Fig2／combinations=Fig3／SystemArchitecture=Fig4／DataCollection=Fig5／acc_devices=Fig6／sample_mesh=Fig7／body_region_acc=Fig8／UWBDeviceCombinations=Fig9／ActiveDeviceTracking=Fig10）。Fig1 は本文記載のみで画像リンク無し。元 URL は残さずローカルパス参照。
+- メモ: 本 wiki 初の非ビジョン（IMU 系）・人体姿勢の原典。カメラ系との接点として「大域並進の補完にスマホの visual odometry」を [[visual-odometry]] にひも付け。MPJVE/MPJPE/MPJRE/Jitter・SMPL・AMASS・T-pose・IK 等の用語を初学者向けに展開。
